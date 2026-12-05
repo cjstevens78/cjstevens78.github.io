@@ -1,13 +1,12 @@
 "use client";
 
 import Image from 'next/image';
-import Link from 'next/link';
-import { Github, Linkedin, Mail, FileText, ExternalLink, Code, Headset, Bot } from 'lucide-react';
+import { Github, Linkedin, Mail, FileText, Headset } from 'lucide-react';
 import { config } from '@/config';
 import ResumeAssistant from '../components/ResumeAssistant';
 import ContractsDisplay from '../components/ContractsDisplay';
 import ProjectsDisplay from '../components/ProjectsDisplay';
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import Footer from '../components/Footer';
 import BlogSection from '../components/BlogSection';
 
@@ -21,29 +20,6 @@ export default function Home() {
       mainInputRef.current.focus();
     }
   };
-
-  useEffect(() => {
-    const hasRun = sessionStorage.getItem('webhookSent');
-    if (hasRun) return;
-  
-    sessionStorage.setItem('webhookSent', 'true');
-
-    const params = new URLSearchParams(window.location.search);
-    const isFromCV = params.has('cv');
-    
-    fetch("/api/discordWebhook", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        event: isFromCV ? "CV Visit" : "Page Visit",
-        details: isFromCV 
-          ? `User visited the website from your cv at ${new Date().toLocaleString()}`
-          : `User visited the website at ${new Date().toLocaleString()}`,
-      }),
-    }).catch((error) => console.error("Error sending webhook:", error));
-  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -140,69 +116,6 @@ export default function Home() {
       <section className="py-20">
         <BlogSection />
       </section>
-      {/* Playground Section 
-      <section className="bg-gradient-to-b from-gray-50 to-gray-100 py-20">
-        <div className="container mx-auto px-6">
-          <h2 className="text-3xl font-bold mb-4">{config.playground.heading}</h2>
-          <p className="text-gray-600 mb-12">{config.playground.description}</p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {config.playground.projects.map((project, index) => (
-              <div 
-                key={index}
-                className="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow"
-              >
-                <div className="relative h-48">
-                  <Image 
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="text-xl font-bold">{project.title}</h3>
-                    <span className="text-sm text-gray-500">{project.date}</span>
-                  </div>
-                  <p className="text-gray-600 mb-4">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tags.map((tag, tagIndex) => (
-                      <span 
-                        key={tagIndex}
-                        className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex gap-4">
-                    <a 
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      Demo
-                    </a>
-                    <a 
-                      href={project.codeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800"
-                    >
-                      <Code className="w-4 h-4" />
-                      Code
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      */}
       {/* Contact Section */}
       <section className="bg-gray-900 text-white py-20">
         <div className="container mx-auto px-6">

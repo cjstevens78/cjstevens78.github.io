@@ -14,9 +14,9 @@ interface BlogPostType {
 }
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 function formatDate(dateString: string): string {
@@ -28,8 +28,9 @@ function formatDate(dateString: string): string {
   });
 }
 
-export default function BlogPost({ params }: Props) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
+export default async function BlogPost({ params }: Props) {
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
 
   if (!post) {
     return <div>Post not found</div>;
@@ -77,7 +78,8 @@ export async function generateStaticParams() {
 
 // Generate metadata for the page
 export async function generateMetadata({ params }: Props) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
+  const { slug } = await params;
+  const post = blogPosts.find((p) => p.slug === slug);
   
   return {
     title: post ? `${post.title} - Chris Stevens` : 'Blog Post Not Found',

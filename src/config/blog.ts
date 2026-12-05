@@ -1,5 +1,130 @@
 export const blogPosts = [
   {
+    "title": "AI-Generated UI and Accessibility: Trust, but Verify",
+    "slug": "ai-generated-ui-accessibility",
+    "date": "2026-11-18",
+    "author": "Chris Stevens",
+    "tags": ["accessibility", "ai tools", "a11y", "front-end"],
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "AI tools can now produce a working component, a full page layout, or even a whole prototype from a sentence or a screenshot. As someone who cares a great deal about accessibility, I find that both exciting and a little worrying. These tools learned from the web as it is, not as it should be, and the web as it is has a lot of `div`s with click handlers on them."
+      },
+      {
+        "type": "paragraph",
+        "text": "In my experience, AI-generated front-end code is usually fine on the basics and unreliable on the details. You will often get a sensible heading structure and alt attributes on images. What you will not reliably get is everything that only shows up when someone actually uses the interface with a keyboard or a screen reader. The problems I see most often:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Clickable `div`s and `span`s** instead of real `button` and `a` elements, so they cannot be reached or activated from the keyboard.",
+          "**ARIA used as decoration**: `role` and `aria-*` attributes added because they look thorough, sometimes contradicting the native semantics of the element.",
+          "**Missing focus management** in modals, menus and drawers: focus is not moved in, not trapped and not returned when the component closes.",
+          "**Alt text that describes the file, not the purpose**, such as 'image of logo' on a link that should be announced as 'Home'.",
+          "**Colour contrast that looks fine on a designer's monitor** but fails WCAG once you measure it, particularly for grey placeholder and helper text.",
+          "**Form errors that are only shown visually**, with no `aria-describedby` or live region to announce them."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "The fix is not to stop using the tools. It is to bring the same discipline you would bring to any code you did not write yourself. Start by asking for it: prompts that say 'use semantic HTML, native elements over ARIA, and make every interaction keyboard accessible' produce noticeably better output than prompts that only describe the visuals. If your tool supports a project instructions file, put your accessibility standards there so you do not have to repeat them every time."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then verify. Automated checks catch a useful share of problems, so run them: `eslint-plugin-jsx-a11y` in your editor, `jest-axe` in your unit tests, and axe or Lighthouse against the rendered page. AI assistants are good at fixing what these tools report, too. Paste in an axe violation and you will usually get a sensible fix with an explanation."
+      },
+      {
+        "type": "paragraph",
+        "text": "But automated tools only see part of the picture, and AI review has the same blind spot: neither of them actually uses the interface. Unplug your mouse and tab through the page. Turn on VoiceOver or NVDA and listen to what is announced. Zoom to 200% and check nothing overlaps. Ten minutes of manual testing will find problems that no linter or language model will."
+      },
+      {
+        "type": "paragraph",
+        "text": "Used well, AI can make accessible development easier than it has ever been: it can explain WCAG criteria in plain language, suggest the right ARIA pattern for a complex widget, or retrofit labels across an old codebase in minutes. Used carelessly, it can produce inaccessible interfaces faster than ever. The difference is whether a human who understands accessibility is still checking the result."
+      }
+    ]
+  },
+  {
+    "title": "Reviewing AI-Written Code Like a Pull Request from a New Colleague",
+    "slug": "reviewing-ai-written-code",
+    "date": "2026-10-29",
+    "author": "Chris Stevens",
+    "tags": ["ai tools", "code review", "typescript", "best practices"],
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "The most useful mental model I have found for working with AI coding tools is to treat everything they produce as a pull request from a capable new colleague. They are quick, they know a lot of APIs, and they write tidy code. They also do not know your codebase's history, they occasionally misunderstand the task, and they sound equally confident whether they are right or wrong. You would not merge that colleague's work without reading it, and the same applies here."
+      },
+      {
+        "type": "paragraph",
+        "text": "The good news is that the review habits we already have carry straight over. When I review AI-written front-end code, these are the things I check first:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "**Does it do what I asked, and only that?** Assistants sometimes 'improve' nearby code you did not mention. Unrequested changes are where surprises hide.",
+          "**Do the APIs actually exist?** Invented functions, props and config options are less common than they used to be, but they still turn up, especially for libraries that changed recently.",
+          "**Is it current for my versions?** Training data contains years of older examples. Next.js, React and many other libraries have changed their recommended patterns, so check that the code matches the version in your `package.json`.",
+          "**Are the types honest?** Watch for `any`, unnecessary type assertions and non-null `!` operators that quietly silence the compiler instead of handling the case.",
+          "**Are errors handled, or just caught?** An empty `catch` or a `console.error` is not error handling.",
+          "**Is it secure?** Look closely at anything touching user input, `dangerouslySetInnerHTML`, environment variables, or API routes that call third-party services."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Tooling does a lot of the heavy lifting. Strict TypeScript, ESLint and a decent test suite catch many of these issues automatically, and they work just as well on AI output as on human output. Better still, agentic tools can run them for you: asking an agent to 'make the change, then run the type checker, linter and tests, and fix anything that fails' turns a single guess into a short feedback loop. I now ask for that by default."
+      },
+      {
+        "type": "paragraph",
+        "text": "Size matters too. A focused 30-line diff is easy to review properly, while a 600-line change touching fifteen files tends to get skimmed. Breaking work into small, well-defined steps gives better results from the tool and makes reviewing it practical. It is the same advice we give about human pull requests, for the same reasons."
+      },
+      {
+        "type": "paragraph",
+        "text": "Finally, make sure you understand the code before you ship it. If an assistant has produced something that works but you could not explain how, ask it to walk you through the change, or rewrite the part you do not understand yourself. You are the one who will be debugging it at 5pm on a Friday, and 'the AI wrote it' is not a satisfying answer for a colleague or a client."
+      }
+    ]
+  },
+  {
+    "title": "Giving AI Coding Tools the Context They Need",
+    "slug": "ai-coding-tools-context",
+    "date": "2026-10-08",
+    "author": "Chris Stevens",
+    "tags": ["ai tools", "productivity", "web development", "prompting"],
+    "content": [
+      {
+        "type": "paragraph",
+        "text": "When an AI coding tool gives a poor answer, the cause is usually not the model. It is missing context. The tool does not know that your team uses Tailwind rather than CSS modules, that you are on the App Router, that the design system already has a `Button` component, or that the client needs to support older browsers. It fills those gaps with the most common answer from the internet, which is often not the right one for your project."
+      },
+      {
+        "type": "paragraph",
+        "text": "The tools have changed a lot here. Early assistants worked one file at a time and relied on whatever you pasted in. Modern agentic tools can search a repository, read related files, run commands and check their own work, so they can gather much of the context themselves. They still benefit enormously from being pointed in the right direction, though, and a few habits make a big difference."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Write a project instructions file.** Most AI coding tools now read a markdown file from the root of your repository with project-level guidance. Mine covers the framework and versions, how to run the dev server, tests and linting, folder conventions, styling approach, accessibility expectations and anything the tool should never do, such as committing directly to the main branch. It takes half an hour to write and pays for itself within a day."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Describe the goal, not just the change.** 'Add a loading state to the contact form' will get you a spinner. 'Users are double-submitting the contact form on slow connections; stop that and make the in-progress state clear to screen reader users' gets you a disabled button, a guard against duplicate requests and an `aria-live` announcement. The extra sentence of context changes the solution."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Point at examples.** Saying 'build this the same way as `ContractsDisplay.tsx`' is the fastest way to get code that fits in with the rest of your codebase. Existing code is the best style guide you have."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Share the real error.** Paste the full error message, stack trace or failing test output rather than summarising it. Details you might strip out as noise, such as file paths, version numbers or a line about Node versions, are often exactly what the tool needs."
+      },
+      {
+        "type": "paragraph",
+        "text": "**Say what done looks like.** 'Done means the type check, lint and production build all pass' gives an agent something concrete to check against, rather than stopping as soon as the code looks plausible."
+      },
+      {
+        "type": "paragraph",
+        "text": "None of this is really new. It is the same context you would give a contractor joining your project on their first day. The difference is that AI tools take you at your word immediately, so the quality of what you put in shows up straight away in what you get back. Time spent writing a good brief is rarely wasted, whoever the brief is for."
+      }
+    ]
+  },
+  {
     "title": "Level Up Your Web: Discovering the A11Y Project",
     "slug": "a11y-project-discovery",
     "date": "2024-10-27",
