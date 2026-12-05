@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import { config } from '@/config'
 
 const Header: React.FC = () => {
@@ -11,7 +12,7 @@ const Header: React.FC = () => {
             <p className="text-xl mb-8">{config.personal.role}</p>
             <div className="flex space-x-4 my-2 items-center">
               <p className="flex items-center">
-                <a href="/" className="flex items-center whitespace-nowrap">
+                <Link href="/" className="flex items-center whitespace-nowrap">
                   <strong>
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -29,7 +30,7 @@ const Header: React.FC = () => {
                     </svg>
                     Home
                   </strong>
-                </a>
+                </Link>
               </p>  
             </div>
           </div>
