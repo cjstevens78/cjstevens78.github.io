@@ -478,39 +478,6 @@ export const config = {
       ],
     }
   ],
-  playground: {
-    heading: 'Learning Playground',
-    description: 'A collection of small projects and experiments showcasing my continuous learning journey.',
-    projects: [
-      {
-        title: 'Svelte - Markdown Editor',
-        description: 'Playing around with Svelte and experimenting with two way binding and reactive statements.',
-        date: 'Feb 2025',
-        tags: ['Svelte', 'NPM', 'Javascript'],
-        demoUrl: '/playground',
-        codeUrl: '#',
-        image: '/images/svelte-screenshot.png'
-      },
-      {
-        title: 'Discord Web Hooks',
-        description: 'Hello Big Brother here - How I track your movements on my website via notifications to a Discord server.',
-        date: 'Jan 2025',
-        tags: ['Next.js', 'Typescript', 'API'],
-        demoUrl: '/playground',
-        codeUrl: '#',
-        image: '/images/discord-screenshot.png'
-      },
-      {
-        title: 'Square Metre Calculator',
-        description: 'I often need to work out the square meterage of materials and suchlike so thought I would make my own calculator',
-        date: 'Dec 2024',
-        tags: ['Native Javascript', 'HeroIcons', 'Tailwind'],
-        demoUrl: '/playground',
-        codeUrl: '#',
-        image: '/images/squaremetre-screenshot.png'
-      }
-    ]
-  },
   contact: {
     heading: 'Get in Touch',
     tagline: 'Interested in working together? Let\'s have a conversation.'
