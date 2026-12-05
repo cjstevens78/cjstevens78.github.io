@@ -9,7 +9,7 @@ export default function BlogLayout({
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      {children}
+      <main>{children}</main>
       <Footer />
     </div>
   );
